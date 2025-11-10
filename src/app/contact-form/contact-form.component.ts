@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms'; 
+import { FormsModule } from '@angular/forms';
 import emailjs from '@emailjs/browser';
 
 @Component({
@@ -13,6 +13,11 @@ export class ContactFormComponent {
   formData = {
     name: '',
     email: '',
+    houseNumber: '',
+    street: '',
+    landmark: '',
+    state: '',
+    quantity: 1,
     message: ''
   };
 
@@ -24,11 +29,22 @@ export class ContactFormComponent {
     const params = {
       from_name: this.formData.name,
       from_email: this.formData.email,
+      house_number: this.formData.houseNumber,
+      street: this.formData.street,
+      landmark: this.formData.landmark,
+      state: this.formData.state,
+      quantity: this.formData.quantity,
       message: this.formData.message
     };
 
     emailjs.send(serviceID, templateID, params, { publicKey })
-      .then(() => alert('Email sent successfully!'))
-      .catch((err) => alert('Failed to send email: ' + err.text));
+      .then(() => alert('✅ Message sent successfully!'))
+      .catch((err) => alert('❌ Failed to send message: ' + err.text));
+  }
+
+  openWhatsApp() {
+    const phoneNumber = '0708494957'; // No "+" sign
+    const message = encodeURIComponent("Hello, I’d like to make an inquiry.");
+    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
   }
 }

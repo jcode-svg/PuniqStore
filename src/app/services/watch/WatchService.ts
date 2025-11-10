@@ -14,7 +14,7 @@ export class WatchService {
       {
       id: 1,
       name: 'Poedagar Men\'s Classic Watch',
-      price: 45000,
+      price: 30000,
       favorite: true,
       star: 4.5,
       origins: ['Swiss', 'Luxury'],
@@ -24,7 +24,7 @@ export class WatchService {
     {
       id: 2,
       name: 'Poedagar Men\'s Classic Watch',
-      price: 45000,
+      price: 30000,
       favorite: true,
       star: 4.5,
       origins: ['Swiss', 'Luxury'],
@@ -34,7 +34,7 @@ export class WatchService {
     {
       id: 3,
       name: 'Poedagar Men\'s Classic Watch',
-      price: 45000,
+      price: 30000,
       favorite: true,
       star: 4.5,
       origins: ['Swiss', 'Luxury'],
@@ -44,7 +44,7 @@ export class WatchService {
     {
       id: 4,
       name: 'Poedagar Men\'s Classic Watch',
-      price: 45000,
+      price: 30000,
       favorite: true,
       star: 4.5,
       origins: ['Swiss', 'Luxury'],
@@ -54,7 +54,7 @@ export class WatchService {
     {
       id: 5,
       name: 'Poedagar Men\'s Classic Watch',
-      price: 45000,
+      price: 30000,
       favorite: true,
       star: 4.5,
       origins: ['Swiss', 'Luxury'],
@@ -64,7 +64,7 @@ export class WatchService {
     {
       id: 6,
       name: 'Poedagar Men\'s Classic Watch',
-      price: 45000,
+      price: 30000,
       favorite: true,
       star: 4.5,
       origins: ['Swiss', 'Luxury'],

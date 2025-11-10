@@ -25,7 +25,7 @@ export class AppComponent {
           this.scrollToFragmentWithRetries(fragment);
         }
       });
-  } // <-- missing closing brace for constructor was here
+  } 
 
   private scrollToFragmentWithRetries(fragment: string, maxAttempts = 15, delayMs = 100) {
     let attempts = 0;
