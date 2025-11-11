@@ -42,9 +42,9 @@ export class ContactFormComponent {
       .catch((err) => alert('❌ Failed to send message: ' + err.text));
   }
 
-  openWhatsApp() {
-    const phoneNumber = '0708494957'; // No "+" sign
-    const message = encodeURIComponent("Hello, I’d like to make an inquiry.");
-    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
-  }
+openWhatsApp() {
+  const phoneNumber = '234708494957';
+  const message = encodeURIComponent("Hello, I’d like to make an inquiry.");
+  window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+}
 }
