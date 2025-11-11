@@ -43,7 +43,7 @@ export class ContactFormComponent {
   }
 
 openWhatsApp() {
-  const phoneNumber = '234708494957';
+  const phoneNumber = '2348102187612';
   const message = encodeURIComponent("Hello, I’d like to make an inquiry.");
   window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
 }
