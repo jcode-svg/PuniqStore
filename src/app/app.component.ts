@@ -1,45 +1,22 @@
 import { Component } from '@angular/core';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
+import { NgIf } from '@angular/common';
 import { HeaderComponent } from './header/header.component';
-import { ContactFormComponent } from "./contact-form/contact-form.component";
-import { FooterComponent } from "./footer/footer.component";
-import { filter } from 'rxjs/operators';
+import { ContactFormComponent } from './contact-form/contact-form.component';
+import { FooterComponent } from './footer/footer.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, ContactFormComponent],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, ContactFormComponent, NgIf],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent {
   title = 'PuniqStore';
-
-  constructor(private router: Router) {
-    this.router.events
-      .pipe(filter(e => e instanceof NavigationEnd))
-      .subscribe(() => {
-        const tree = this.router.parseUrl(this.router.url);
-        const fragment = tree.fragment;
-        if (fragment) {
-          this.scrollToFragmentWithRetries(fragment);
-        }
-      });
-  } 
-
-  private scrollToFragmentWithRetries(fragment: string, maxAttempts = 15, delayMs = 100) {
-    let attempts = 0;
-    const tryScroll = () => {
-      attempts++;
-      const el = document.getElementById(fragment);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-      if (attempts < maxAttempts) {
-        setTimeout(tryScroll, delayMs);
-      }
-    };
-    setTimeout(tryScroll, 50);
+  // Fragment scrolling now handled by Angular Router (withInMemoryScrolling)
+  constructor(private router: Router) {}
+  get showContactForm(): boolean {
+    return !this.router.url.startsWith('/thank-you');
   }
 }

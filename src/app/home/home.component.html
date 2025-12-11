@@ -1,36 +1,57 @@
 <div class="home-container">
-  <!-- Watch List -->
-  <section class="watch-list">
-    <ul>
-      <li *ngFor="let watch of watches">
-        <a>
-          <img [src]="watch.imageUrl" alt="watch image">
-          <div class="content">
-            <div class="name">{{ watch.name }}</div>
-
-            <div class="star">
-              <app-star-rating [value]="watch.star" (rateChange)="onRate($event)">
-              </app-star-rating>
+  <!-- Tri-panel slideshow: NEXT | CURRENT | PREVIOUS -->
+  <section class="tri-slideshow"
+           (mouseenter)="stopAutoSlide()" (mouseleave)="startAutoSlide()"
+           [class.anim-forward]="animating && animDirection === 'next'"
+           [class.anim-backward]="animating && animDirection === 'prev'">
+    <ng-container *ngIf="watches.length">
+      <!-- NEXT (left) -->
+   <div class="panel next-slot"
+     [style.backgroundImage]="'url(' + watches[nextIndex].imageUrl + ')'"
+           (click)="animateTo('next')"
+           [attr.aria-label]="'Go forward'">
+        <div class="panel-overlay minimal"></div>
+      </div>
+      <!-- CURRENT (middle) -->
+      <div class="panel current-slot"
+           [style.backgroundImage]="'url(' + watches[currentIndex].imageUrl + ')'">
+        <div class="panel-overlay full">
+          <div class="bottom-info">
+            <h2 class="title" [ngClass]="{
+              'fancy': watches[currentIndex].name === 'Poedagar Men\'s Classic Watch',
+              'compact': watches[currentIndex].name === 'Poedagar Men\'s Classic Watch'
+            }">{{ watches[currentIndex].name }}</h2>
+            <!-- Custom offer details for Poedagar Men's Classic Watch -->
+            <div class="price-lines" *ngIf="watches[currentIndex].name === 'Poedagar Men\'s Classic Watch'">
+              <div>Gold — ₦44,000</div>
+              <div>Silver — ₦34,000</div>
             </div>
-
-            <div class="product-item-footer">
-              <div class="origins">
-                <span *ngFor="let origin of watch.origins">
-                  {{ origin }}
-                </span>
-              </div>
-              <div class="cook-time">
-                <span>🕑</span>
-                {{watch.cookTime}}
-              </div>
-            </div>
-
-            <div class="price">
-              {{ watch.price | currency:'NGN':'symbol-narrow' }}
+            <div class="meta">
+              <span>Swiss</span>
+              <span>Luxury</span>
             </div>
           </div>
-        </a>
-      </li>
-    </ul>
+          <div class="controls">
+            <button class="prev" (click)="animateTo('prev')" [attr.aria-label]="'Previous'">‹</button>
+            <button class="next" (click)="animateTo('next')" [attr.aria-label]="'Next'">›</button>
+          </div>
+        </div>
+      </div>
+      <!-- PREVIOUS (right) -->
+   <div class="panel prev-slot"
+     [style.backgroundImage]="'url(' + watches[prevIndex].imageUrl + ')'"
+           (click)="animateTo('prev')"
+           [attr.aria-label]="'Go backward'">
+        <div class="panel-overlay minimal"></div>
+      </div>
+    </ng-container>
+
+    <!-- Dots navigation -->
+    <div class="dots" *ngIf="watches.length">
+      <button *ngFor="let w of watches; let i = index"
+              [class.active]="i === currentIndex"
+              (click)="goTo(i)"
+              [attr.aria-label]="'Go to slide ' + (i + 1)"></button>
+    </div>
   </section>
 </div>

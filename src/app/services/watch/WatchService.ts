@@ -29,7 +29,7 @@ export class WatchService {
       star: 4.5,
       origins: ['Swiss', 'Luxury'],
       cookTime: '2 Days Delivery',
-      imageUrl: 'assets/PuniqWatch-3.jpg'
+      imageUrl: 'assets/PuniqWatch-2.jpeg'
     },
     {
       id: 3,
@@ -59,9 +59,9 @@ export class WatchService {
       star: 4.5,
       origins: ['Swiss', 'Luxury'],
       cookTime: '2 Days Delivery',
-      imageUrl: 'assets/PuniqWatch-4.jpg'
+      imageUrl: 'assets/PuniqWatch-5.jpeg'
     },
-    {
+        {
       id: 6,
       name: 'Poedagar Men\'s Classic Watch',
       price: 30000,
@@ -69,7 +69,7 @@ export class WatchService {
       star: 4.5,
       origins: ['Swiss', 'Luxury'],
       cookTime: '2 Days Delivery',
-      imageUrl: 'assets/PuniqWatch-1.jpg'
+      imageUrl: 'assets/PuniqWatch-6.jpg'
     }
     ]
   }

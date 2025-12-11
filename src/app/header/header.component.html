@@ -1,15 +1,25 @@
 <header>
     <div class="container">
-        <a href="#" routerLink="/" class="logo">
-            <img class="logo" src="assets/PuniqLogo.png" alt="Puniqstores Logo">
+        <a routerLink="/" class="logo" (click)="closeMenu()">
+            <img src="assets/PuniqLogo.png" alt="Puniqstores Logo">
         </a>
-    </div>
-    <div>
-        <nav>
+
+            <button class="hamburger" type="button"
+                            aria-label="Toggle navigation"
+                            aria-controls="primary-nav"
+                            [attr.aria-expanded]="menuOpen"
+                            [class.active]="menuOpen"
+                            (click)="toggleMenu()">
+                <span></span><span></span><span></span>
+            </button>
+
+        <nav id="primary-nav" [class.open]="menuOpen">
             <ul>
-                <li>
-                    <a href="#" routerLink="/cart-page">Cart</a>
-                </li>
+                <li><a routerLink="/" (click)="closeMenu()">Shop</a></li>
+                <li><a routerLink="/offer" (click)="closeMenu()">About</a></li>
+                <li><a routerLink="/" fragment="contact" (click)="closeMenu()">Contact</a></li>
+                <li><a routerLink="/offer" class="offer-link" (click)="closeMenu()">Offer</a></li>
+                <!-- <li><a routerLink="/cart-page" (click)="closeMenu()">Cart</a></li> -->
             </ul>
         </nav>
     </div>

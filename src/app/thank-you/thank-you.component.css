@@ -1,0 +1,5 @@
+.thanks { max-width: 800px; margin: 2rem auto; padding: 1rem; color:#111; text-align:center; }
+.thanks h1 { font-size:1.8rem; margin:0; color:#e72929; }
+.thanks h2 { font-size:1.4rem; margin:.25rem 0 1rem; color:#af1313; }
+.thanks h3 { margin-top:1rem; color:#af1313; }
+.thanks ul { text-align:left; max-width:480px; margin:0 auto; color:#333; }

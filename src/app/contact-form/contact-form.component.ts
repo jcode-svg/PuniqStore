@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import emailjs from '@emailjs/browser';
 
 @Component({
@@ -12,6 +13,7 @@ import emailjs from '@emailjs/browser';
 export class ContactFormComponent {
   formData = {
     name: '',
+    whatsapp: '',
     email: '',
     houseNumber: '',
     street: '',
@@ -21,6 +23,8 @@ export class ContactFormComponent {
     message: ''
   };
 
+  constructor(private router: Router) {}
+
   sendToEmail() {
     const serviceID = 'service_crj3ryk';
     const templateID = 'template_2ophrfu';
@@ -28,6 +32,7 @@ export class ContactFormComponent {
 
     const params = {
       from_name: this.formData.name,
+      whatsapp: this.formData.whatsapp,
       from_email: this.formData.email,
       house_number: this.formData.houseNumber,
       street: this.formData.street,
@@ -38,7 +43,7 @@ export class ContactFormComponent {
     };
 
     emailjs.send(serviceID, templateID, params, { publicKey })
-      .then(() => alert('✅ Message sent successfully!'))
+      .then(() => this.router.navigate(['/thank-you']))
       .catch((err) => alert('❌ Failed to send message: ' + err.text));
   }
 

@@ -1,22 +1,31 @@
 header{
-    background-color: white;
-    padding: 0;
-    border-bottom: 1px solid #e72929;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #ffffff; /* solid background */
+    border-bottom: 1px solid #eee;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.container{
+    max-width: 1200px;
+    margin: 0 auto;
     display: flex;
     align-items: center;
-    padding-bottom: 2rem;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.25rem 1rem; /* reduce vertical padding */
+    min-height: 56px; /* shorter header height */
 }
-.container{
-    height: 6rem;
-    padding: 0;
-}
+
 .logo{
-    margin-bottom: 2rem;
-    padding: 0;
+    display: inline-flex;
+    align-items: center;
 }
+
 img{
-    height: 6.5rem;
-    width: 8rem;
+    height: 56px; /* slightly bigger logo */
+    width: auto;
 }
 img:hover{
   cursor: pointer;
@@ -24,23 +33,22 @@ img:hover{
 }
 a{
     color: #af1313;
+    text-decoration: none;
 }
 a:hover{
-    background-color: #e72929;
-    color: white;
-}
-.container{
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
+    color: #e72929;
 }
 a.logo{
     font-weight: bold;
     padding: 1em;
 }
 nav ul{
-    list-style-type: none;
+    list-style: none;
     margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 nav ul:hover{
   opacity: 0.95;
@@ -48,6 +56,91 @@ nav ul:hover{
   transform: scale(1.02);
 }
 nav ul li a{
-    padding: 1em;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
     display: inline-block;
+}
+
+/* Conspicuous Offer link */
+.offer-link {
+    font-family: 'Cinzel Decorative', serif;
+    color: #e72929;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    border: 1px solid #e72929;
+}
+.offer-link:hover { background:#fff0f0; }
+
+/* Hamburger button */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: 1px solid #ddd;
+    padding: 0.55rem 0.7rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.hamburger:hover { background:#fafafa; border-color:#c9c9c9; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+.hamburger span {
+    display: block;
+    width: 24px;
+    height: 2.5px;
+    background: #af1313;
+    border-radius: 2px;
+    transition: transform 0.4s cubic-bezier(.68,-0.55,.27,1.55), opacity 0.3s ease, background 0.3s ease;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile nav (hidden by default) */
+nav {
+    transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+@media (max-width: 780px) {
+    .hamburger { display: flex; }
+        nav {
+            position: absolute;
+            top: 100%;
+            right: 1rem;
+            background: #ffffff;
+            border: 1px solid #eee;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            padding: 0.9rem 1.05rem;
+            border-radius: 16px;
+            transform-origin: top right;
+            transform: translateY(-10px) scale(.96);
+            opacity: 0;
+            pointer-events: none;
+            display: block;
+            min-width: 180px;
+        }
+        nav.open {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        nav ul { flex-direction: column; align-items: flex-start; gap:0.35rem; }
+        nav ul li a { padding: 0.6rem 0.55rem; width: 100%; border-radius:8px; }
+        nav ul li a:hover { background:#f5f5f5; }
+        nav ul li a.offer-link:hover { background:#ffe5e5; }
+}
+
+/* Desktop: keep nav aligned right */
+@media (min-width: 781px) {
+    .hamburger { display:none; }
+    nav { display: flex; opacity:1 !important; transform:none !important; position: static; box-shadow:none; border:none; padding:0; min-width:unset; }
+}
+
+/* Responsive: collapse spacing on small screens */
+@media (max-width: 640px) {
+    .container { padding: 0.25rem 0.75rem; min-height: 52px; }
+    nav ul { gap: 0.25rem; }
+    img { height: 48px; }
 }

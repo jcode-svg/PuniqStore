@@ -1,14 +1,19 @@
-<div class="contact-container">
+<div id="contact" class="contact-container">
 
   <!-- Email Contact Section -->
   <div class="contact-form-container">
-    <h2>Send Us a Message</h2>
+    <h2>Place Your Order Now!</h2>
     <form (ngSubmit)="sendToEmail()" #contactForm="ngForm">
 
       <!-- Personal Info -->
       <div class="form-group">
         <label for="name">Full Name</label>
         <input type="text" id="name" [(ngModel)]="formData.name" name="name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="whatsapp">Whatsapp Number</label>
+        <input type="tel" id="whatsapp" [(ngModel)]="formData.whatsapp" name="whatsapp" placeholder="e.g. 08012345678" required />
       </div>
 
       <div class="form-group">

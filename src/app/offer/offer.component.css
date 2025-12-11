@@ -1,0 +1,6 @@
+.offer { max-width: 900px; margin: 2rem auto; padding: 1rem; color:#111; }
+.offer h1 { font-size: 1.8rem; margin-bottom:.5rem; color:#e72929; }
+.offer h2 { margin-top:1rem; font-size:1.2rem; color:#af1313; }
+.offer p { color:#333; }
+.offer ul { text-align:left; margin:.5rem auto; max-width:720px; color:#333; }
+.offer li { margin:.25rem 0; }
